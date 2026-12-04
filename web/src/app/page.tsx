@@ -3,47 +3,51 @@ import { LandingDemo } from "@/components/LandingDemo";
 import { SUBJECTS } from "@/lib/config";
 
 const ROUNDS = [
-  { name: "Paper Final", body: "Paper I and Paper II for each subject, kept separate so you revise one paper at a time." },
-  { name: "Subject Final", body: "The whole subject in one sitting. Use it when the paper-wise rounds are done." },
-  { name: "Weekly", body: "Weekly exam sets. Filter by set and week to pick up exactly where you stopped." },
+  { name: "পেপার ফাইনাল", body: "প্রতিটি বিষয়ের পেপার ১ ও পেপার ২ আলাদা, যাতে একবারে একটি পেপার ঝালাই করতে পারো।" },
+  { name: "সাবজেক্ট ফাইনাল", body: "পুরো বিষয় এক বসায়। পেপারভিত্তিক রাউন্ড শেষ হলে এটি দিয়ে যাচাই করো।" },
+  { name: "উইকলি", body: "সাপ্তাহিক পরীক্ষার সেট। সেট ও সপ্তাহ বেছে ঠিক যেখানে থেমেছিলে সেখান থেকে শুরু করো।" },
 ];
 
 const FEATURES = [
-  { h: "English and বাংলা", p: "Switch any question between languages without losing your place." },
-  { h: "Solutions beside the answer", p: "Over 1,900 questions carry a written explanation. Reveal it after you commit to an option." },
-  { h: "Bookmarks and progress that follow you", p: "Sign in with Google and your picks and saved questions sync across phone and laptop." },
+  { h: "বাংলা ও English", p: "যেকোনো প্রশ্ন এক ট্যাপে দুই ভাষায় দেখো, জায়গা হারাবে না।" },
+  { h: "উত্তরের পাশেই সমাধান", p: "১,৯০০+ প্রশ্নের লিখিত ব্যাখ্যা আছে। অপশন বেছে নেওয়ার পর সমাধান দেখো।" },
+  { h: "বুকমার্ক ও অগ্রগতি সব ডিভাইসে", p: "গুগল দিয়ে লগ ইন করলে তোমার উত্তর ও সেভ করা প্রশ্ন ফোন ও ল্যাপটপে মিলে যাবে।" },
 ];
 
 export default function Landing() {
   return (
-    <div className="lp">
+    <div className="lp" lang="bn">
       <header className="lp-nav">
         <div className="brand">
           <span className="logo">LM</span>
-          <div><b>Last Moment</b><small>DU final revision</small></div>
+          <div><b>লাস্ট মোমেন্ট</b><small>ডিইউ ফাইনাল রিভিশন</small></div>
         </div>
-        <Link href="/study" className="lp-btn sm">Open question bank</Link>
+        <nav className="lp-auth" aria-label="অ্যাকাউন্ট">
+          <Link href="/study" className="lp-btn sm">লগ ইন / সাইন ইন</Link>
+          <Link href="/study" className="lp-btn sm solid">ড্যাশবোর্ড</Link>
+        </nav>
       </header>
 
       <main>
         <section className="lp-hero">
           <div className="lp-hero-copy">
-            <p className="lp-eyebrow">DU admission · final revision</p>
-            <h1>Revise the way the exam asks.</h1>
+            <p className="lp-eyebrow">ঢাকা বিশ্ববিদ্যালয় ভর্তি · ফাইনাল রিভিশন</p>
+            <h1>পরীক্ষা যেভাবে প্রশ্ন করে, সেভাবেই রিভিশন।</h1>
             <p className="lp-lede">
-              3,500+ questions from paper finals, subject finals and weekly exams. Answer them one by one, check the
-              solution, and bookmark what to see again.
+              পেপার ফাইনাল, সাবজেক্ট ফাইনাল ও উইকলি পরীক্ষার ৩,৫০০+ প্রশ্ন। একটি একটি করে উত্তর দাও,
+              সমাধান মিলিয়ে নাও, আর পরে দেখার জন্য বুকমার্ক করো।
             </p>
             <div className="lp-cta">
-              <Link href="/study" className="lp-btn">Start studying</Link>
-              <span className="lp-note">Free to browse. Google sign-in saves your progress.</span>
+              <Link href="/study" className="lp-btn">পড়া শুরু করো</Link>
+              <Link href="/study" className="lp-btn ghost">লগ ইন করো</Link>
+              <span className="lp-note">দেখা সম্পূর্ণ ফ্রি। গুগল দিয়ে লগ ইন করলে অগ্রগতি সেভ হবে।</span>
             </div>
           </div>
           <LandingDemo />
         </section>
 
         <section className="lp-band" aria-labelledby="subj">
-          <h2 id="subj" className="lp-h2">Six subjects, MCQ and written</h2>
+          <h2 id="subj" className="lp-h2">ছয়টি বিষয়, MCQ ও লিখিত</h2>
           <ul className="lp-subjects">
             {SUBJECTS.map((s) => (
               <li key={s.id} style={{ ["--c" as string]: s.c }}>
@@ -55,7 +59,7 @@ export default function Landing() {
 
         <section className="lp-section" aria-labelledby="rounds">
           <div className="lp-split">
-            <h2 id="rounds" className="lp-h2 big">Pick a round,<br />then a subject.</h2>
+            <h2 id="rounds" className="lp-h2 big">আগে রাউন্ড,<br />তারপর বিষয়।</h2>
             <ol className="lp-rounds">
               {ROUNDS.map((r) => (
                 <li key={r.name}><b>{r.name}</b><p>{r.body}</p></li>
@@ -73,13 +77,13 @@ export default function Landing() {
         </section>
 
         <section className="lp-final">
-          <h2>The exam is close. Open a question.</h2>
-          <Link href="/study" className="lp-btn inv">Start studying</Link>
+          <h2>পরীক্ষা কাছেই। একটি প্রশ্ন খুলে বসো।</h2>
+          <Link href="/study" className="lp-btn inv">পড়া শুরু করো</Link>
         </section>
       </main>
 
       <footer className="lp-foot">
-        <span>Last Moment · DU final revision</span>
+        <span>লাস্ট মোমেন্ট · ডিইউ ফাইনাল রিভিশন</span>
         <span>finalrevision.prepaibd.com</span>
       </footer>
     </div>

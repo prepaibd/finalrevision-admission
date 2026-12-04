@@ -243,6 +243,10 @@ dialog.lb .lb-close{position:absolute;top:-14px;right:-14px;width:36px;height:36
 .lp-btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px color-mix(in oklab,var(--ink) 22%,transparent)}
 .lp-btn.sm{min-block-size:38px;padding:0 16px;font-size:13.5px;border-radius:10px;background:var(--surface);color:var(--ink);border:1px solid var(--line-2);box-shadow:none}
 .lp-btn.sm:hover{border-color:var(--ink-3);box-shadow:none;transform:none}
+.lp-auth{display:flex;gap:8px}
+.lp-btn.sm.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lp-btn.sm.solid:hover{border-color:var(--ink)}
+.lp-btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line-2)}
 .lp-btn.inv{background:var(--bg);color:var(--ink)}
 
 .lp-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(28px,6vw,72px) 0 clamp(36px,6vw,72px)}
@@ -250,7 +254,7 @@ dialog.lb .lb-close{position:absolute;top:-14px;right:-14px;width:36px;height:36
 .lp h1{font-size:clamp(2.5rem,6vw,4.4rem);line-height:1.02;letter-spacing:-.04em;font-weight:800;margin:0;text-wrap:balance}
 .lp-lede{font-size:clamp(1rem,1.6vw,1.15rem);line-height:1.6;color:var(--ink-2);margin:22px 0 30px;max-width:46ch}
 .lp-cta{display:flex;align-items:center;flex-wrap:wrap;gap:14px 18px}
-.lp-note{font-size:13px;color:var(--ink-3);max-width:26ch;line-height:1.4}
+.lp-note{font-size:13px;color:var(--ink-3);max-width:34ch;line-height:1.4}
 
 /* demo card: the real question UI, live */
 .lp-demo{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow),0 24px 48px -24px color-mix(in oklab,var(--ink) 25%,transparent);padding:22px 22px 18px;position:relative;overflow:hidden}
@@ -303,3 +307,9 @@ dialog.lb .lb-close{position:absolute;top:-14px;right:-14px;width:36px;height:36
   .lp-rounds li{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){.lp-btn,.lp-opt{transition:none}.lp-btn:hover{transform:none}}
+@media (max-width:520px){
+  .lp-nav{flex-wrap:wrap;gap:12px}
+  .lp-auth{width:100%}
+  .lp-auth .lp-btn{flex:1}
+  .lp-cta .lp-btn{flex:1 1 140px}
+}

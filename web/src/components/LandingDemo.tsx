@@ -17,22 +17,22 @@ const ANSWER = 2;
 const L = ["A", "B", "C", "D"];
 
 export function LandingDemo() {
-  const [lang, setLang] = useState<"en" | "bn">("en");
+  const [lang, setLang] = useState<"en" | "bn">("bn");
   const [pick, setPick] = useState<number | null>(null);
   const d = Q[lang];
   const right = pick === ANSWER;
 
   return (
-    <figure className="lp-demo" aria-label="Interactive sample question">
+    <figure className="lp-demo" aria-label="নমুনা প্রশ্ন">
       <div className="lp-demo-head">
-        <span className="lp-demo-tag"><i style={{ background: "oklch(.56 .18 295)" }} />Math · MCQ</span>
-        <div className="seg" role="group" aria-label="Language">
+        <span className="lp-demo-tag"><i style={{ background: "oklch(.56 .18 295)" }} />গণিত · MCQ</span>
+        <div className="seg" role="group" aria-label="ভাষা">
           <button aria-pressed={lang === "en"} onClick={() => setLang("en")}>EN</button>
           <button aria-pressed={lang === "bn"} onClick={() => setLang("bn")} lang="bn">বাং</button>
         </div>
       </div>
       <p className="lp-demo-q" lang={lang === "bn" ? "bn" : "en"}>{d.q}</p>
-      <div className="lp-opts" role="group" aria-label="Options">
+      <div className="lp-opts" role="group" aria-label="অপশন">
         {d.o.map((o, i) => {
           const state = pick === null ? "" : i === ANSWER ? "ok" : i === pick ? "bad" : "dim";
           return (
@@ -44,12 +44,12 @@ export function LandingDemo() {
       </div>
       <div className="lp-sol" aria-live="polite">
         {pick === null ? (
-          <span className="lp-hint">Pick an option. This is how every question works.</span>
+          <span className="lp-hint">একটি অপশন বেছে নাও। প্রতিটি প্রশ্ন এভাবেই কাজ করে।</span>
         ) : (
           <>
-            <strong className={right ? "ok" : "bad"}>{right ? "Correct" : `Not quite. The answer is ${L[ANSWER]}.`}</strong>
+            <strong className={right ? "ok" : "bad"}>{right ? "সঠিক!" : `হয়নি। সঠিক উত্তর ${L[ANSWER]}।`}</strong>
             <span lang={lang === "bn" ? "bn" : "en"}>{d.s}</span>
-            <button className="link" onClick={() => setPick(null)}>Try again</button>
+            <button className="link" onClick={() => setPick(null)}>আবার চেষ্টা করো</button>
           </>
         )}
       </div>
