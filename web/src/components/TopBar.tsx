@@ -47,6 +47,9 @@ export function TopBar({ S, items, frozen, commit, tweak, openNav }: Props) {
   const showWeek = S.cat === "sets" && f.weeks.length > 1;
   const hasContext = showSubj || showPaper || showSet || showWeek;
 
+  const [fOpen, setFOpen] = useState(false);
+  const activeN = S.papers.length + S.sets.length + S.weeks.length + (S.status !== "all" ? 1 : 0) + (S.img ? 1 : 0) + (S.sol ? 1 : 0);
+
   // search: typing is local, the list updates 180 ms after the last keystroke
   const [text, setText] = useState(S.q);
   const [seenQ, setSeenQ] = useState(S.q);
@@ -59,7 +62,7 @@ export function TopBar({ S, items, frozen, commit, tweak, openNav }: Props) {
   }, [text]);
 
   return (
-    <header className="top">
+    <header className={"top" + (fOpen ? " fopen" : "")}>
       <div className="titlerow">
         <button type="button" className="menu-btn" aria-label="Open menu" onClick={openNav}><MenuIcon /></button>
         <div>
@@ -79,6 +82,9 @@ export function TopBar({ S, items, frozen, commit, tweak, openNav }: Props) {
             onChange={(e) => setText(e.target.value)} />
           <kbd aria-hidden="true">/</kbd>
         </div>
+        <button type="button" className="fbtn" aria-expanded={fOpen} aria-controls="fpanel" onClick={() => setFOpen((v) => !v)}>
+          Filters{activeN > 0 && <span className="fn">{activeN}</span>}
+        </button>
         <div className="seg" role="group" aria-label="Language">
           {([["en", "EN"], ["bn", "বাং"]] as const).map(([k, t]) => (
             <button key={k} type="button" aria-pressed={S.lang === k} onClick={() => commit((s) => ({ ...s, lang: k }), true)}>{t}</button>
@@ -86,6 +92,7 @@ export function TopBar({ S, items, frozen, commit, tweak, openNav }: Props) {
         </div>
       </div>
 
+      <div id="fpanel" className="fpanel">
       <div className="stagebar">
         <div className="seg" role="group" aria-label="Question format">
           {TYPES.map((t) => (
@@ -155,6 +162,7 @@ export function TopBar({ S, items, frozen, commit, tweak, openNav }: Props) {
           <Chip label="Has solution" pressed={S.sol} onClick={() => commit((s) => ({ ...s, sol: !s.sol }))} />
           {!S.savedView && <Chip label="★ Saved" pressed={S.status === "bookmarked"} onClick={() => commit((s) => ({ ...s, status: s.status === "bookmarked" ? "all" : "bookmarked" }))} />}
         </div>
+      </div>
       </div>
     </header>
   );
