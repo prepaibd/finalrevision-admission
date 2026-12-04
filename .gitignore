@@ -37,3 +37,6 @@ npm-debug.log*
 
 # local backups / db dumps
 *.sql.gz
+
+# solution tool lock file
+content/solutions/bn/.lock

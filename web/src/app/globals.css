@@ -179,6 +179,10 @@ h1 .sub{color:var(--c)}
 .sol h4{margin:0 0 6px;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3)}
 .sol .body{white-space:pre-line;line-height:1.75;overflow-wrap:anywhere}
 .sol .none{color:var(--ink-3);font-style:italic}
+.xsol .katex{display:inline-block;padding:.2em 0}
+.solhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.solhead h4{margin:0}
+.oldbtn{font-size:12.5px;min-block-size:32px;padding:0 12px}
 .marks{margin-top:12px;padding:10px 12px;border-radius:10px;background:color-mix(in oklab,var(--star) 10%,var(--surface));border:1px solid color-mix(in oklab,var(--star) 30%,var(--line));font-size:13.5px;color:var(--ink-2);white-space:pre-line}
 .marks h4{color:var(--star)}
 .empty{text-align:center;padding:70px 20px;color:var(--ink-3)}

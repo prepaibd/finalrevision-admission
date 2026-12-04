@@ -1,5 +1,5 @@
 "use client";
-import { memo, type CSSProperties } from "react";
+import { memo, useState, type CSSProperties } from "react";
 import { EyeIcon, StarIcon } from "./Icons";
 import { Rich } from "./Rich";
 import { SUBJ } from "@/lib/config";
@@ -36,6 +36,9 @@ export const QuestionCard = memo(function QuestionCard(p: CardProps) {
   const showSol = isMCQ ? rev && isOpen : isOpen || reveal;
   const rawSol = (q.s || it.en.s || "").trim();
   const noSol = !rawSol || /^\[image:\s*#?\s*\]$/.test(rawSol);
+  const newSol = (q.x || "").trim();
+  const [showOld, setShowOld] = useState(false);
+  const viewOld = showOld && !noSol;
   const parts = noSol ? [] : rawSol.split(/\n?\s*(?:Marks Distribution:?|নম্বর বণ্টন[:ঃ]?)/i);
 
   return (
@@ -102,8 +105,17 @@ export const QuestionCard = memo(function QuestionCard(p: CardProps) {
 
         {showSol && (
           <div className="sol">
-            <h4>Solution</h4>
-            {noSol ? (
+            <div className="solhead">
+              <h4>{!newSol ? "Solution" : viewOld ? "Old solution" : "সমাধান"}</h4>
+              {newSol && !noSol && (
+                <button type="button" className="btn oldbtn" aria-pressed={viewOld} onClick={() => setShowOld((v) => !v)}>
+                  {viewOld ? "New solution" : "Old solution"}
+                </button>
+              )}
+            </div>
+            {newSol && !viewOld ? (
+              <Rich className="body xsol" html={rich(newSol, it.set)} />
+            ) : noSol ? (
               <div className="body none">No solution provided for this question.</div>
             ) : (
               <>

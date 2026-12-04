@@ -8,6 +8,8 @@ export interface Q {
   o?: string[];
   a?: string;
   s?: string;
+  /** new step-by-step solution (Bangla only; see docs/SOLUTIONS_GUIDE.md); shown instead of `s` */
+  x?: string;
   im?: string[];
 }
 export type Exam = Record<string, { en: Q[]; bn: Q[] }>;

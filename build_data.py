@@ -73,6 +73,23 @@ for path in sorted(glob.glob(os.path.join(ROOT, "Paper-Subject-Final", "*", "*",
     node["_subj"][wk] = FSUBJ[d["subject"]]
     node.setdefault(typ, {})[wk] = {lang: [slim(q) for q in d["questions"][lang]] for lang in ("en", "bn")}
 
+# ---- new Bangla solutions (content/solutions/bn/<subject>.json, see docs/SOLUTIONS_GUIDE.md) -> field "x" ----
+SOLDIR = os.path.join(ROOT, "content", "solutions", "bn")
+for path in sorted(glob.glob(os.path.join(SOLDIR, "*.json"))):
+    with open(path, encoding="utf-8") as f:
+        sols = json.load(f)
+    merged = 0
+    for key, e in sols.items():
+        st, typ, exam, n = key.split("|")
+        exam_node = out.get(st, {}).get(typ, {}).get(exam)
+        idx = next((i for i, q in enumerate(exam_node["en"]) if q["n"] == int(n)), None) if exam_node else None
+        if idx is None:
+            print("  solution for unknown question skipped:", key)
+            continue
+        exam_node["bn"][idx]["x"] = e["s"]
+        merged += 1
+    print(f"solutions merged from {os.path.basename(path)}: {merged}/{len(sols)}")
+
 with open(os.path.join(ROOT, "data.js"), "w", encoding="utf-8") as f:
     f.write("window.QDATA=" + json.dumps(out, ensure_ascii=False, separators=(",", ":")) + ";\n")
 print("data.js written:", round(os.path.getsize(os.path.join(ROOT, "data.js")) / 1e6, 2), "MB")
