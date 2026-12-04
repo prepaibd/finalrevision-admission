@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Moment · DU Preparation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#f4f3ee; --surface:#fff; --surface-2:#f9f8f4; --ink:#1c1d21; --ink-2:#55575f; --ink-3:#8b8d96;
+  --line:#e4e2da; --line-2:#d3d0c5; --side:#fbfaf7;
+  --ok:#17803d; --ok-bg:#e6f5ec; --bad:#c3303a; --bad-bg:#fcebec; --star:#d99a06;
+  --shadow:0 1px 2px rgba(30,28,20,.05),0 4px 16px rgba(30,28,20,.04);
+  --acc:oklch(.55 .17 255);
+  --font:'Plus Jakarta Sans','Hind Siliguri',system-ui,sans-serif;
+}
+[data-theme=dark]{
+  --bg:#121317; --surface:#1b1c22; --surface-2:#202229; --ink:#ececf0; --ink-2:#a4a6b0; --ink-3:#71737e;
+  --line:#2a2c35; --line-2:#383b46; --side:#16171c;
+  --ok:#4cc17a; --ok-bg:#16301f; --bad:#ff7b82; --bad-bg:#3a1a1d; --star:#f2b632;
+  --shadow:0 1px 2px rgba(0,0,0,.3);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:15px/1.55 var(--font);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}
+
+.visually-hidden:where(:not(:focus-within,:active)){
+  position:absolute!important;clip-path:inset(50%)!important;overflow:hidden!important;
+  width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;border:0!important;white-space:nowrap!important;
+}
+.skip-link{
+  position:fixed;top:10px;left:10px;z-index:200;padding:8px 14px;border-radius:10px;
+  background:var(--ink);color:var(--bg);font-weight:700;font-size:13px;text-decoration:none;
+}
+
+.app{display:grid;grid-template-columns:300px 1fr;min-height:100vh}
+
+/* ---------- Sidebar ---------- */
+.side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--side);border-right:1px solid var(--line);padding:18px 14px 22px;display:flex;flex-direction:column;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;padding:0 6px}
+.brand .logo{width:34px;height:34px;border-radius:10px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:-.02em;flex:none}
+.brand b{display:block;font-size:15px;letter-spacing:-.01em;line-height:1.15}
+.brand small{color:var(--ink-3);font-size:11.5px;display:block}
+.lbl{font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);padding:0 8px 6px}
+
+/* 3-level tree: Subject > MCQ/Written > Paper Final / Subject Final / Sets */
+.tree-sep{height:1px;background:var(--line);margin:8px 8px}
+.subj{border-radius:12px;margin-bottom:2px}
+.subj>.row{width:100%;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;text-align:left;font-weight:600;min-block-size:36px}
+.subj>.row:hover{background:var(--surface-2)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none;box-shadow:0 0 0 3px color-mix(in oklab,var(--c) 18%,transparent)}
+.row .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .ct,.kid .ct,.leaf .ct{font-size:11.5px;color:var(--ink-3);font-weight:600;font-variant-numeric:tabular-nums}
+.chev{width:14px;height:14px;color:var(--ink-3);transition:transform .15s;flex:none}
+.subj.open>.row .chev,.type-node.open>.kid .chev{transform:rotate(90deg)}
+.subj.active>.row{background:color-mix(in oklab,var(--c) 11%,var(--surface))}
+.kids{display:none;margin:2px 0 6px 19px;padding-left:10px;border-left:2px solid var(--line)}
+.subj.open>.kids{display:block}
+
+.type-node{margin-bottom:2px}
+.kid{width:100%;display:flex;align-items:center;gap:7px;padding:6px 9px;border-radius:8px;color:var(--ink-2);font-weight:600;font-size:13.5px;min-block-size:32px;text-align:left}
+.kid:hover{background:var(--surface-2);color:var(--ink)}
+.kid .nm{flex:1}
+.type-node.active>.kid{color:var(--ink);background:color-mix(in oklab,var(--c) 9%,var(--surface))}
+
+.leaves{display:none;margin:2px 0 6px 10px;padding-left:10px;border-left:1.5px solid color-mix(in oklab,var(--c) 35%,var(--line))}
+.type-node.open>.leaves{display:flex;flex-direction:column;gap:2px}
+.leaf{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 10px;border-radius:8px;color:var(--ink-2);font-weight:500;font-size:13px;min-block-size:30px;text-align:left;position:relative}
+.leaf:hover:not([aria-disabled=true]){background:var(--surface-2);color:var(--ink)}
+.leaf[aria-current=true]{background:var(--c);color:#fff;font-weight:600}
+.leaf[aria-current=true] .ct{color:#ffffffd8}
+.leaf[aria-disabled=true]{opacity:.42;cursor:not-allowed}
+
+.sidefoot{margin-top:auto;display:flex;flex-direction:column;gap:4px;padding-top:10px;border-top:1px solid var(--line)}
+.sidebtn{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;font-weight:600;color:var(--ink-2);width:100%;text-align:left;min-block-size:38px}
+.sidebtn:hover{background:var(--surface-2);color:var(--ink)}
+.sidebtn[aria-pressed=true]{background:color-mix(in oklab,var(--star) 16%,var(--surface));color:var(--ink)}
+.sidebtn svg{width:17px;height:17px;flex:none}
+.sidebtn .ct{margin-left:auto;font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+
+/* ---------- Main ---------- */
+.main{min-width:0}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in oklab,var(--bg) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px 28px 12px}
+.crumbs{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12.5px;color:var(--ink-3);font-weight:500}
+.crumbs b{color:var(--ink);font-weight:700}
+.crumbs i{font-style:normal;opacity:.45}
+.menu-btn{display:none;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--surface);place-items:center;flex:none}
+.titlerow{display:flex;align-items:center;gap:12px;margin:2px 0 10px}
+h1{font-size:22px;letter-spacing:-.02em;margin:2px 0 0;line-height:1.2}
+h1 .sub{color:var(--c)}
+.spacer{flex:1}
+.search{position:relative;width:min(310px,38vw)}
+.search input{width:100%;height:38px;border:1px solid var(--line-2);background:var(--surface);border-radius:10px;padding:0 34px 0 36px;outline:none}
+.search input:focus{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in oklab,var(--acc) 20%,transparent)}
+.search svg{position:absolute;left:11px;top:11px;width:16px;height:16px;color:var(--ink-3);pointer-events:none}
+.search kbd{position:absolute;right:9px;top:8px;font:600 11px var(--font);color:var(--ink-3);border:1px solid var(--line-2);border-radius:5px;padding:1px 6px;background:var(--surface-2);pointer-events:none}
+
+/* Segmented controls & stage bar */
+.seg{display:inline-flex;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
+.seg button{padding:5px 11px;border-radius:7px;font-weight:600;font-size:13px;color:var(--ink-2);white-space:nowrap;min-block-size:30px;display:inline-flex;align-items:center;gap:6px}
+.seg button:hover:not([aria-disabled=true]){color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.seg button[aria-disabled=true]{opacity:.4;cursor:not-allowed}
+
+.stagebar{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-bottom:10px}
+.catseg{display:inline-flex;align-items:center;gap:4px;overflow-x:auto;max-width:100%;background:var(--surface-2);border:1px solid var(--line);border-radius:11px;padding:3px;scrollbar-width:none}
+.catseg::-webkit-scrollbar{display:none}
+.catbtn{padding:5px 12px;border-radius:8px;font-weight:600;font-size:13px;color:var(--ink-2);white-space:nowrap;min-block-size:30px;display:inline-flex;align-items:center;gap:6px;position:relative;border:1px solid transparent}
+.catbtn:hover:not([aria-disabled=true]){color:var(--ink);background:color-mix(in oklab,var(--surface) 60%,transparent)}
+.catbtn[aria-pressed=true]{background:var(--surface);color:var(--ink);border-color:color-mix(in oklab,var(--c) 45%,var(--line));box-shadow:0 1px 2px rgba(0,0,0,.09)}
+.catbtn[aria-pressed=true]::after{content:"";position:absolute;left:10px;right:10px;bottom:0;border-bottom:2.5px solid var(--c);border-radius:2px}
+.catbtn .ct{font-size:11px;font-weight:700;padding:1px 6px;border-radius:99px;background:var(--bg);color:var(--ink-3);font-variant-numeric:tabular-nums}
+.catbtn[aria-pressed=true] .ct{background:color-mix(in oklab,var(--c) 14%,var(--surface));color:var(--c)}
+[data-theme=dark] .catbtn[aria-pressed=true] .ct{color:color-mix(in oklab,var(--c) 72%,#fff)}
+.catbtn[aria-disabled=true]{opacity:.4;cursor:not-allowed}
+
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:7px 12px}
+.fgroup{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.fgroup .t{font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);margin-right:2px}
+.chip{min-block-size:29px;padding:0 11px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);font-size:12.5px;font-weight:600;color:var(--ink-2);display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.chip:hover{border-color:var(--ink-3);color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--c,var(--ink));border-color:var(--c,var(--ink));color:#fff}
+.chip.wk{min-width:38px;justify-content:center;padding:0 9px;font-variant-numeric:tabular-nums}
+.vr{width:1px;height:20px;background:var(--line-2)}
+.switch{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink-2);cursor:pointer;user-select:none;margin-left:auto}
+.switch input{appearance:none;width:34px;height:20px;border-radius:99px;background:var(--line-2);position:relative;transition:.15s;margin:0;cursor:pointer;flex:none}
+.switch input::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.15s;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.switch input:checked{background:var(--c,var(--ink))}
+.switch input:checked::after{left:16px}
+
+.content{padding:20px 28px 80px;max-width:980px}
+.content:focus{outline:none}
+.summary{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;margin-bottom:18px;color:var(--ink-2);font-size:13.5px}
+.summary b{color:var(--ink)}
+.bar{flex:1;min-width:140px;max-width:260px;height:6px;border-radius:9px;background:var(--line);overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.bar .g{background:var(--ok)} .bar .r{background:var(--bad)}
+.link{color:var(--acc);font-weight:600;font-size:13px}
+.link:hover{text-decoration:underline}
+
+.divider{display:flex;align-items:center;gap:10px;margin:28px 0 12px;font-weight:700;font-size:13px;color:var(--ink-2)}
+.divider:first-child{margin-top:4px}
+.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+.divider .dot{width:8px;height:8px}
+.divider .dct{font-weight:600;font-size:11.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:18px 20px 16px;margin-bottom:14px;position:relative;border-left:4px solid var(--c)}
+.card.bookmarked{border-top-color:color-mix(in oklab,var(--star) 55%,var(--line))}
+.chead{display:flex;align-items:center;gap:7px;margin-bottom:10px;flex-wrap:wrap}
+.num{font-weight:800;font-size:13px;min-width:34px;height:26px;padding:0 9px;border-radius:8px;display:grid;place-items:center;background:var(--c);color:#fff;font-variant-numeric:tabular-nums}
+.tag{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line);color:var(--ink-2)}
+.tag.s{background:color-mix(in oklab,var(--c) 12%,var(--surface));border-color:color-mix(in oklab,var(--c) 30%,var(--line));color:var(--c)}
+[data-theme=dark] .tag.s{color:color-mix(in oklab,var(--c) 70%,#fff)}
+.st{margin-left:auto;display:flex;gap:6px;align-items:center}
+.stat{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px}
+.stat.ok{background:var(--ok-bg);color:var(--ok)} .stat.bad{background:var(--bad-bg);color:var(--bad)}
+.star{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:var(--ink-3)}
+.star:hover{background:var(--surface-2);color:var(--ink)}
+.star svg{width:18px;height:18px}
+.star[aria-pressed=true]{color:var(--star)} .star[aria-pressed=true] svg{fill:var(--star)}
+
+.qtext{font-size:16px;line-height:1.7;white-space:pre-line;overflow-wrap:anywhere}
+.qtext .katex{font-size:1.06em}
+.qimg{display:block;max-width:100%;max-height:360px;margin:10px 0;border-radius:10px;border:1px solid var(--line);background:#fff;padding:6px;cursor:zoom-in}
+.opt .qimg,.opt img.qimg{max-height:130px;margin:4px 0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.opt{display:flex;gap:11px;align-items:flex-start;text-align:left;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);transition:.12s;min-width:0}
+.opt:hover:not([disabled]){border-color:var(--c);background:color-mix(in oklab,var(--c) 5%,var(--surface))}
+.opt .l{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;font-weight:700;font-size:12.5px;color:var(--ink-2)}
+.opt .t{padding-top:1px;white-space:pre-line;overflow-wrap:anywhere;min-width:0}
+.opt[disabled]{cursor:default}
+.opt.correct{border-color:var(--ok);background:var(--ok-bg)}
+.opt.correct .l{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .l{background:var(--bad);border-color:var(--bad);color:#fff}
+.actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;align-items:center}
+.btn{min-block-size:32px;padding:0 13px;border-radius:9px;border:1px solid var(--line-2);font-weight:600;font-size:13px;color:var(--ink-2);background:var(--surface);display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--ink-3);color:var(--ink)}
+.btn.pri{background:var(--c);border-color:var(--c);color:#fff}
+.ans{font-size:13px;font-weight:600;color:var(--ok);background:var(--ok-bg);padding:5px 11px;border-radius:9px}
+.sol{margin-top:12px;padding:14px 16px;border-radius:12px;background:var(--surface-2);border:1px dashed var(--line-2);animation:fade .18s ease}
+@keyframes fade{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+.sol h4{margin:0 0 6px;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3)}
+.sol .body{white-space:pre-line;line-height:1.75;overflow-wrap:anywhere}
+.sol .none{color:var(--ink-3);font-style:italic}
+.marks{margin-top:12px;padding:10px 12px;border-radius:10px;background:color-mix(in oklab,var(--star) 10%,var(--surface));border:1px solid color-mix(in oklab,var(--star) 30%,var(--line));font-size:13.5px;color:var(--ink-2);white-space:pre-line}
+.marks h4{color:var(--star)}
+.empty{text-align:center;padding:70px 20px;color:var(--ink-3)}
+.empty b{display:block;font-size:17px;color:var(--ink);margin-bottom:4px}
+.scrim{display:none}
+
+/* Native dialog lightbox */
+dialog.lb{border:0;padding:0;background:transparent;max-width:92vw;max-height:92vh;overflow:visible;margin:auto}
+dialog.lb::backdrop{background:rgba(10,10,14,.82);backdrop-filter:blur(4px)}
+dialog.lb .lb-wrap{position:relative;display:grid;place-items:center}
+dialog.lb img{max-width:90vw;max-height:86vh;background:#fff;padding:12px;border-radius:12px;display:block;cursor:zoom-out}
+dialog.lb .lb-close{position:absolute;top:-14px;right:-14px;width:36px;height:36px;border-radius:50%;background:var(--surface);color:var(--ink);border:1px solid var(--line-2);box-shadow:0 4px 14px rgba(0,0,0,.35);display:grid;place-items:center;font-weight:700;font-size:16px}
+
+@media (prefers-reduced-motion:reduce){
+  .chev,.opt,.switch input,.switch input::after,.side,.sol{transition:none!important;animation:none!important}
+}
+
+@media (max-width:900px){
+  .app{grid-template-columns:1fr}
+  .side{position:fixed;z-index:60;left:0;top:0;width:296px;transform:translateX(-100%);transition:transform .2s;box-shadow:8px 0 30px rgba(0,0,0,.2)}
+  body.nav .side{transform:none}
+  body.nav .scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:50}
+  .menu-btn{display:grid}
+  .top{padding:12px 14px}
+  .content{padding:16px 14px 70px}
+  .opts{grid-template-columns:1fr}
+  .search{width:100%;order:9;flex-basis:100%}
+  .titlerow{flex-wrap:wrap}
+  h1{font-size:19px}
+  .switch{margin-left:0}
+}
+</style>
+</head>
+<body>
+<a href="#main-content" class="skip-link visually-hidden">Skip to questions</a>
+
+<div class="app">
+  <aside class="side" id="side" aria-label="Study navigation">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">LM</div>
+      <div><b>Last Moment</b><small>Subject › Format › Exam</small></div>
+    </div>
+    <div>
+      <div class="lbl">Preparation Path</div>
+      <nav id="subjects" aria-label="Subjects"></nav>
+    </div>
+    <div class="sidefoot">
+      <button type="button" class="sidebtn" id="bmBtn" aria-pressed="false">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>
+        Saved questions<span class="ct" id="bmCount">0</span>
+      </button>
+      <button type="button" class="sidebtn" id="themeBtn">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+        <span id="themeTxt">Dark mode</span>
+      </button>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <div class="main">
+    <header class="top">
+      <div class="titlerow">
+        <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <div>
+          <nav class="crumbs" id="crumbs" aria-label="Breadcrumb"></nav>
+          <h1 id="title"></h1>
+        </div>
+        <div class="spacer"></div>
+        <div class="search">
+          <label for="q" class="visually-hidden">Search questions and options</label>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="q" type="search" placeholder="Search questions, options…" autocomplete="off">
+          <kbd aria-hidden="true">/</kbd>
+        </div>
+        <div class="seg" id="langSeg" role="group" aria-label="Language"></div>
+      </div>
+
+      <div class="stagebar">
+        <div class="seg" id="typeSeg" role="group" aria-label="Question format"></div>
+        <div class="catseg" id="catSeg" role="group" aria-label="Preparation category"></div>
+        <label class="switch" for="reveal"><input type="checkbox" id="reveal"> Show all answers</label>
+      </div>
+
+      <div class="filters" id="filters">
+        <div class="fgroup" id="subG"></div>
+        <div class="fgroup" id="paperG"></div>
+        <div class="fgroup" id="setG"></div>
+        <div class="fgroup" id="weekG"></div>
+        <div class="vr" id="filterSep"></div>
+        <div class="fgroup" id="statusG"></div>
+        <div class="fgroup" id="flagG"></div>
+      </div>
+    </header>
+
+    <main class="content" id="main-content" tabindex="-1">
+      <div class="summary" id="summary"></div>
+      <div id="list"></div>
+      <div id="sentinel" style="height:1px"></div>
+    </main>
+  </div>
+</div>
+
+<dialog class="lb" id="lb" aria-label="Enlarged figure">
+  <div class="lb-wrap">
+    <button type="button" class="lb-close" id="lbClose" aria-label="Close image">✕</button>
+    <img alt="Enlarged question figure">
+  </div>
+</dialog>
+
+<script src="data.js"></script>
+<script>
+(()=>{
+'use strict';
+
+/* ====================== Config ====================== */
+const SUBJECTS=[
+  {id:'physics',  name:'Physics',   c:'oklch(.58 .16 255)', mcq:[1,15],  wr:[1,4]},
+  {id:'chemistry',name:'Chemistry', c:'oklch(.6 .12 195)',  mcq:[16,30], wr:[5,8]},
+  {id:'math',     name:'Math',      c:'oklch(.56 .18 295)', mcq:[31,45], wr:[9,12]},
+  {id:'biology',  name:'Biology',   c:'oklch(.58 .15 145)', mcq:[46,60], wr:[13,16]},
+  {id:'bangla',   name:'Bangla',    c:'oklch(.66 .16 55)',  mcq:[61,75], wr:[17,19]},
+  {id:'english',  name:'English',   c:'oklch(.6 .19 355)',  mcq:[76,90], wr:[20,22]},
+];
+const SUBJ=Object.fromEntries(SUBJECTS.map((s,i)=>[s.id,Object.assign({rank:i},s)]));
+const TYPES=['MCQ','Written'];
+const CATS=[
+  {id:'paper_final',  name:'Paper Final',   rank:0},
+  {id:'subject_final',name:'Subject Final', rank:1},
+  {id:'sets',         name:'Weekly',        rank:2},
+];
+const CAT=Object.fromEntries(CATS.map(c=>[c.id,c]));
+const D=window.QDATA||{};
+const PAGE=20;
+
+/* ====================== Helpers ====================== */
+const $=s=>document.querySelector(s);
+const el=(t,a={},...kids)=>{
+  const e=document.createElement(t);
+  for(const[k,v]of Object.entries(a)){
+    if(k==='class')e.className=v;
+    else if(k==='html')e.innerHTML=v;
+    else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);
+    else if(v!==false&&v!=null)e.setAttribute(k,v===true?(k.startsWith('aria-')?'true':''):v);
+  }
+  kids.flat().forEach(k=>{if(k!=null&&k!==false)e.append(k)});
+  return e;
+};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const isF=set=>String(set).startsWith('F');
+const imgBase=set=>isF(set)?'Paper-Subject-Final/':`Weekly Exam/Set-${set}/`;
+const setLabelOf=set=>set==='FA'?'Attempted':isF(set)?'Set '+String(set).slice(1):'Set '+set;
+const setRankOf=set=>{
+  if(set==='FA')return 99;
+  const num=parseInt(String(set).replace(/^F/,''),10);
+  return Number.isNaN(num)?50:num;
+};
+const paperInfo=examShort=>{
+  const rest=examShort.replace(/^Paper Final\s*/i,'').trim();
+  if(!rest)return{label:'Paper Final',rank:0};
+  const m=rest.match(/^(I|II|III|\d+)(\s*·.*)?$/i);
+  if(m){
+    const tok=m[1].toUpperCase();
+    const r=tok==='I'?1:tok==='II'?2:tok==='III'?3:(parseInt(tok,10)||10);
+    return{label:'Paper '+tok+(m[2]||''),rank:r};
+  }
+  return{label:rest,rank:20};
+};
+const ICON={
+  star:'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>',
+  chev:'<svg aria-hidden="true" class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
+  eye:'<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+};
+
+/* ====================== Unified Index ====================== */
+const ALL=[];
+for(const set of Object.keys(D)){
+  const node=D[set];
+  const f=isF(set);
+  const sLabel=setLabelOf(set);
+  const sRank=setRankOf(set);
+  for(const type of TYPES){
+    const bucket=node[type]||{};
+    for(const w of Object.keys(bucket)){
+      const {en,bn}=bucket[w];
+      const examShort=f?w.split(' · ').slice(1).join(' · ')||w:`Week ${w}`;
+      const cat=!f?'sets':(/Subject Final/i.test(w)?'subject_final':'paper_final');
+      const pInfo=cat==='paper_final'?paperInfo(examShort):{label:'',rank:0};
+      en.forEach((q,i)=>{
+        const sid=f
+          ?node._subj[w]
+          :SUBJECTS.find(s=>{const r=type==='MCQ'?s.mcq:s.wr;return q.n>=r[0]&&q.n<=r[1]})?.id;
+        if(!sid||!SUBJ[sid])return;
+        ALL.push({
+          key:`${set}|${type}|${w}|${q.n}`, // preserves existing lm_prog keys
+          set,setLabel:sLabel,setRank:sRank,
+          type,subj:sid,cat,catRank:CAT[cat].rank,
+          week:w,examShort,
+          paper:pInfo.label,paperRank:pInfo.rank,
+          n:q.n,en:q,bn:(bn&&bn[i])||q,
+        });
+      });
+    }
+  }
+}
+
+ALL.sort((a,b)=>{
+  if(a.catRank!==b.catRank)return a.catRank-b.catRank;
+  if(a.cat==='sets'){
+    if(a.setRank!==b.setRank)return a.setRank-b.setRank;
+    if(a.week!==b.week)return a.week.localeCompare(b.week);
+    if(SUBJ[a.subj].rank!==SUBJ[b.subj].rank)return SUBJ[a.subj].rank-SUBJ[b.subj].rank;
+    return a.n-b.n;
+  }
+  if(SUBJ[a.subj].rank!==SUBJ[b.subj].rank)return SUBJ[a.subj].rank-SUBJ[b.subj].rank;
+  if(a.paperRank!==b.paperRank)return a.paperRank-b.paperRank;
+  if(a.paper!==b.paper)return a.paper.localeCompare(b.paper);
+  if(a.setRank!==b.setRank)return a.setRank-b.setRank;
+  return a.n-b.n;
+});
+
+const hasImg=it=>(it.en.im&&it.en.im.length)||/\[image:\s*images/.test((it.en.q||'')+(it.en.s||''));
+const plain=q=>((q.q||'')+' '+(q.o||[]).join(' ')).replace(/\[image:[^\]]*\]/g,'');
+
+/* ====================== State ====================== */
+const LS=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
+const legacy=LS('lm_state')||{};
+const defaults={
+  subj:'physics',
+  type:'MCQ',
+  cat:'paper_final',
+  papers:[],
+  sets:[],
+  weeks:[],
+  savedView:false,
+  lang:legacy.lang||'en',
+  q:'',
+  status:'all',
+  img:false,
+  sol:false,
+  reveal:!!legacy.reveal,
+  theme:legacy.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),
+};
+let S=Object.assign({},defaults,LS('lm_state_v2')||{});
+if(S.subj!=='all'&&!SUBJ[S.subj])S.subj='physics';
+if(!TYPES.includes(S.type))S.type='MCQ';
+if(S.cat!=='all'&&!CAT[S.cat])S.cat='paper_final';
+
+let prog=LS('lm_prog')||{}; // key -> {p:pickedLabel, b:bool}
+const shown=new Set();
+const solOpen=new Set();
+const save=()=>{localStorage.setItem('lm_state_v2',JSON.stringify(S))};
+const saveP=()=>{localStorage.setItem('lm_prog',JSON.stringify(prog))};
+
+/* ====================== Scoped Queries ====================== */
+function pool(subj=S.subj,type=S.type,cat=S.cat,savedOnly=S.savedView){
+  return ALL.filter(it=>{
+    if(savedOnly&&!prog[it.key]?.b)return false;
+    if(subj!=='all'&&it.subj!==subj)return false;
+    if(type&&it.type!==type)return false;
+    if(cat&&cat!=='all'&&it.cat!==cat)return false;
+    return true;
+  });
+}
+function countOf(subj,type,cat,savedOnly=false){
+  let n=0;
+  for(const it of ALL){
+    if(savedOnly&&!prog[it.key]?.b)continue;
+    if(subj!=='all'&&it.subj!==subj)continue;
+    if(type&&it.type!==type)continue;
+    if(cat&&cat!=='all'&&it.cat!==cat)continue;
+    n++;
+  }
+  return n;
+}
+function firstAvailableCat(subj,type,savedOnly=false){
+  for(const c of CATS){
+    if(countOf(subj,type,c.id,savedOnly)>0)return c.id;
+  }
+  return 'all';
+}
+function ensureValidCat(){
+  if(S.savedView){
+    if(S.cat!=='all'&&countOf(S.subj,S.type,S.cat,true)===0)S.cat='all';
+    return;
+  }
+  if(S.cat!=='all'&&countOf(S.subj,S.type,S.cat,false)===0){
+    S.cat=firstAvailableCat(S.subj,S.type,false);
+  }
+}
+function availableFacets(){
+  const base=pool(S.subj,S.type,S.cat,S.savedView);
+  const paperMap=new Map();
+  const setMap=new Map();
+  const weekSet=new Set();
+  for(const it of base){
+    if(it.paper&&!paperMap.has(it.paper))paperMap.set(it.paper,it.paperRank);
+    if(!setMap.has(it.setLabel))setMap.set(it.setLabel,it.setRank);
+    if(it.cat==='sets')weekSet.add(it.week);
+  }
+  const papers=[...paperMap.entries()].sort((a,b)=>a[1]-b[1]||a[0].localeCompare(b[0])).map(x=>x[0]);
+  const sets=[...setMap.entries()].sort((a,b)=>a[1]-b[1]||a[0].localeCompare(b[0])).map(x=>x[0]);
+  const weeks=[...weekSet].sort();
+  return{papers,sets,weeks};
+}
+function currentItems(){
+  const base=pool(S.subj,S.type,S.cat,S.savedView);
+  const pSet=new Set(S.papers);
+  const sSet=new Set(S.sets);
+  const wSet=new Set(S.weeks);
+  const q=S.q.trim().toLowerCase();
+  return base.filter(it=>{
+    if(pSet.size&&!pSet.has(it.paper))return false;
+    if(sSet.size&&!sSet.has(it.setLabel))return false;
+    if(wSet.size&&!wSet.has(it.week))return false;
+    if(S.img&&!hasImg(it))return false;
+    if(S.type==='MCQ'){
+      if(S.sol&&!(it.en.s||'').replace(/\[image:\s*#?\s*\]/g,'').trim())return false;
+      const p=prog[it.key]?.p;
+      if(S.status==='unattempted'&&p)return false;
+      if(S.status==='correct'&&p!==it.en.a)return false;
+      if(S.status==='wrong'&&(!p||p===it.en.a))return false;
+    }else if(S.sol&&!(it.en.s||'').trim())return false;
+    if(!S.savedView&&S.status==='bookmarked'&&!prog[it.key]?.b)return false;
+    if(q){
+      const t=(plain(it[S.lang]||it.en)+' '+it.n).toLowerCase();
+      if(!t.includes(q))return false;
+    }
+    return true;
+  });
+}
+
+/* ====================== Rich Text & KaTeX ====================== */
+function rich(raw,set,{sub=false}={}){
+  let s=esc(raw||'');
+  s=s.replace(/\[image:\s*#?\s*\]/g,'');
+  s=s.replace(/\[image:\s*([^\]\s][^\]]*)\]/g,(_,p)=>`<img class="qimg" loading="lazy" src="${imgBase(set)}${esc(p.trim())}" alt="Question figure">`);
+  if(sub)s=s.replace(/(\(\d+\))\s+(\([bcdবগঘ]\)|\([খ]\))/g,'$1\n$2');
+  return s;
+}
+function unlinkedImages(q){
+  const txt=(q.q||'')+(q.s||'')+(q.o||[]).join('');
+  return (q.im||[]).filter(p=>!txt.includes(p));
+}
+const pending=[];
+function math(node){
+  if(window.renderMathInElement){
+    renderMathInElement(node,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false,strict:false});
+  }else pending.push(node);
+}
+addEventListener('load',()=>{
+  const t=setInterval(()=>{
+    if(window.renderMathInElement){clearInterval(t);pending.splice(0).forEach(math)}
+  },80);
+});
+
+/* ====================== Sidebar ====================== */
+function renderSide(){
+  const nav=$('#subjects');nav.innerHTML='';
+
+  const mkSubject=(id,name,color)=>{
+    const tot=countOf(id,null,'all',false);
+    const open=!S.savedView&&S.subj===id;
+    const wrap=el('div',{class:'subj'+(open?' open active':''),style:`--c:${color}`});
+    wrap.append(el('button',{
+      type:'button',class:'row','aria-expanded':open,
+      onclick:()=>{
+        S.savedView=false;
+        S.subj=id;
+        S.papers=[];S.sets=[];S.weeks=[];
+        if(S.status==='bookmarked')S.status='all';
+        ensureValidCat();
+        commit();
+      }
+    },el('span',{class:'dot'}),el('span',{class:'nm'},name),el('span',{class:'ct'},tot),el('span',{html:ICON.chev})));
+
+    const kids=el('div',{class:'kids'});
+    TYPES.forEach(t=>{
+      const tCount=countOf(id,t,'all',false);
+      const tOpen=open&&S.type===t;
+      const tWrap=el('div',{class:'type-node'+(tOpen?' open active':'')});
+      tWrap.append(el('button',{
+        type:'button',class:'kid','aria-expanded':tOpen,
+        onclick:()=>{
+          S.savedView=false;
+          S.subj=id;S.type=t;
+          S.papers=[];S.sets=[];S.weeks=[];
+          if(t==='Written'&&['unattempted','correct','wrong'].includes(S.status))S.status='all';
+          ensureValidCat();
+          commit();
+        }
+      },el('span',{class:'nm'},t),el('span',{class:'ct'},tCount),el('span',{html:ICON.chev})));
+
+      const leaves=el('div',{class:'leaves'});
+      CATS.forEach(c=>{
+        const cCount=countOf(id,t,c.id,false);
+        const disabled=cCount===0;
+        const active=tOpen&&S.cat===c.id;
+        leaves.append(el('button',{
+          type:'button',class:'leaf',
+          'aria-current':active?'true':false,
+          'aria-disabled':disabled?'true':false,
+          onclick:()=>{
+            if(disabled)return;
+            S.savedView=false;
+            S.subj=id;S.type=t;S.cat=c.id;
+            S.papers=[];S.sets=[];S.weeks=[];
+            if(t==='Written'&&['unattempted','correct','wrong'].includes(S.status))S.status='all';
+            commit();
+            closeNav();
+          }
+        },el('span',{},c.name),el('span',{class:'ct'},cCount)));
+      });
+      tWrap.append(leaves);
+      kids.append(tWrap);
+    });
+    wrap.append(kids);
+    return wrap;
+  };
+
+  SUBJECTS.forEach(s=>nav.append(mkSubject(s.id,s.name,s.c)));
+  nav.append(el('div',{class:'tree-sep'}));
+  nav.append(mkSubject('all','All Subjects','var(--ink)'));
+
+  const nb=Object.values(prog).filter(v=>v.b).length;
+  $('#bmCount').textContent=nb;
+  $('#bmBtn').setAttribute('aria-pressed',S.savedView?'true':'false');
+  $('#themeTxt').textContent=S.theme==='dark'?'Light mode':'Dark mode';
+}
+
+/* ====================== Toolbar ====================== */
+function chip(label,pressed,on,extra={}){
+  return el('button',Object.assign({type:'button',class:'chip '+(extra.cls||''),'aria-pressed':pressed?'true':'false',onclick:on},extra.attr||{}),label);
+}
+
+function renderTop(){
+  const sub=SUBJ[S.subj];
+  const sn=sub?sub.name:'All Subjects';
+  const catLabel=S.cat==='all'?'All Exams':CAT[S.cat].name;
+
+  document.documentElement.dataset.theme=S.theme;
+  document.documentElement.style.setProperty('--c',S.savedView?'var(--star)':(sub?sub.c:'var(--ink)'));
+  document.documentElement.style.setProperty('--acc',S.savedView?'var(--star)':(sub?sub.c:'oklch(.55 .17 255)'));
+
+  // Breadcrumb mirrors: Subject > MCQ/Written > Paper Final / Subject Final / Sets (> sub-filter)
+  const crumbs=S.savedView?['Saved Questions',sn,S.type,catLabel]:[sn,S.type,catLabel];
+  if(S.papers.length)crumbs.push(S.papers.join(', '));
+  if(S.sets.length)crumbs.push(S.sets.join(', '));
+  if(S.weeks.length)crumbs.push(S.weeks.length===1?'Week '+S.weeks[0]:S.weeks.length+' weeks');
+  $('#crumbs').innerHTML=crumbs.map((c,i)=>i===crumbs.length-1?`<b>${esc(c)}</b>`:`<span>${esc(c)}</span><i aria-hidden="true">›</i>`).join('');
+
+  $('#title').innerHTML=S.savedView
+    ?`<span class="sub">Saved Questions</span> · ${esc(S.type)}`
+    :`<span class="sub">${esc(sn)}</span> · ${esc(S.type)} · ${esc(catLabel)}`;
+
+  document.title=(S.savedView?`Saved · ${S.type}`:`${sn} · ${S.type} · ${catLabel}`)+' — Last Moment';
+
+  // Language switcher
+  const ls=$('#langSeg');ls.innerHTML='';
+  [['en','EN'],['bn','বাং']].forEach(([k,t])=>ls.append(el('button',{
+    type:'button','aria-pressed':S.lang===k?'true':'false',
+    onclick:()=>{S.lang=k;commit(true)}
+  },t)));
+
+  // Level 2: MCQ / Written
+  const ts=$('#typeSeg');ts.innerHTML='';
+  TYPES.forEach(t=>{
+    const cnt=countOf(S.subj,t,'all',S.savedView);
+    ts.append(el('button',{
+      type:'button','aria-pressed':S.type===t?'true':'false',
+      onclick:()=>{
+        S.type=t;
+        if(t==='Written'&&['unattempted','correct','wrong'].includes(S.status))S.status='all';
+        ensureValidCat();
+        commit();
+      }
+    },t,el('span',{class:'ct',style:'font-size:11px;opacity:.75;font-variant-numeric:tabular-nums'},cnt)));
+  });
+
+  // Level 3: Paper Final / Subject Final / Sets (+ All)
+  const cs=$('#catSeg');cs.innerHTML='';
+  const catCounts=CATS.map(c=>({c,n:countOf(S.subj,S.type,c.id,S.savedView)}));
+  const activeCatCount=catCounts.filter(x=>x.n>0).length;
+  catCounts.forEach(({c,n})=>{
+    const disabled=n===0;
+    cs.append(el('button',{
+      type:'button',class:'catbtn',
+      'aria-pressed':S.cat===c.id?'true':'false',
+      'aria-disabled':disabled?'true':'false',
+      onclick:()=>{
+        if(disabled)return;
+        S.cat=c.id;S.papers=[];S.sets=[];S.weeks=[];
+        commit();
+      }
+    },c.name,el('span',{class:'ct'},n)));
+  });
+  if(activeCatCount>1||S.savedView){
+    const tot=countOf(S.subj,S.type,'all',S.savedView);
+    cs.append(el('button',{
+      type:'button',class:'catbtn',
+      'aria-pressed':S.cat==='all'?'true':'false',
+      onclick:()=>{S.cat='all';S.papers=[];S.sets=[];S.weeks=[];commit()}
+    },'All',el('span',{class:'ct'},tot)));
+  }
+
+  // Contextual sub-filters
+  const facets=availableFacets();
+  let hasContextFilter=false;
+
+  // Subject filter chips when inside Saved view
+  const subG=$('#subG');subG.innerHTML='';
+  if(S.savedView){
+    const availSubjs=SUBJECTS.filter(s=>countOf(s.id,S.type,'all',true)>0);
+    if(availSubjs.length>1){
+      hasContextFilter=true;
+      subG.append(el('span',{class:'t'},'Subject'));
+      subG.append(chip('All',S.subj==='all',()=>{S.subj='all';S.papers=[];S.sets=[];S.weeks=[];commit()}));
+      availSubjs.forEach(s=>subG.append(chip(s.name,S.subj===s.id,()=>{S.subj=s.id;S.papers=[];S.sets=[];S.weeks=[];ensureValidCat();commit()})));
+    }
+  }
+
+  // Paper chips (Paper Final: Paper I / Paper II)
+  const pg=$('#paperG');pg.innerHTML='';
+  if(S.cat==='paper_final'&&facets.papers.length>1){
+    hasContextFilter=true;
+    pg.append(el('span',{class:'t'},'Paper'));
+    pg.append(chip('All',!S.papers.length,()=>{S.papers=[];commit()}));
+    facets.papers.forEach(p=>pg.append(chip(p,S.papers.includes(p),()=>{
+      S.papers=S.papers.includes(p)?S.papers.filter(x=>x!==p):[...S.papers,p];
+      commit();
+    })));
+  }
+
+  // Set chips (Set 1 / Set 2 / Attempted)
+  const setG=$('#setG');setG.innerHTML='';
+  if(facets.sets.length>1){
+    hasContextFilter=true;
+    setG.append(el('span',{class:'t'},'Set'));
+    setG.append(chip('All',!S.sets.length,()=>{S.sets=[];commit()}));
+    facets.sets.forEach(s=>setG.append(chip(s,S.sets.includes(s),()=>{
+      S.sets=S.sets.includes(s)?S.sets.filter(x=>x!==s):[...S.sets,s];
+      commit();
+    })));
+  }
+
+  // Week chips (Sets: 01..10)
+  const wg=$('#weekG');wg.innerHTML='';
+  if(S.cat==='sets'&&facets.weeks.length>1){
+    hasContextFilter=true;
+    wg.append(el('span',{class:'t'},'Week'));
+    wg.append(chip('All',!S.weeks.length,()=>{S.weeks=[];commit()}));
+    facets.weeks.forEach(w=>wg.append(chip(w,S.weeks.includes(w),()=>{
+      S.weeks=S.weeks.includes(w)?S.weeks.filter(x=>x!==w):[...S.weeks,w];
+      commit();
+    },{cls:'wk'})));
+  }
+
+  $('#filterSep').style.display=hasContextFilter?'':'none';
+
+  // MCQ status filter
+  const sg=$('#statusG');sg.innerHTML='';
+  if(S.type==='Written'&&['unattempted','correct','wrong'].includes(S.status))S.status='all';
+  if(S.type==='MCQ'){
+    [['all','All'],['unattempted','Unattempted'],['correct','Correct'],['wrong','Wrong']].forEach(([k,t])=>{
+      sg.append(chip(t,S.status===k,()=>{S.status=k;commit()}));
+    });
+  }
+
+  // Flag chips
+  const fg=$('#flagG');fg.innerHTML='';
+  fg.append(chip('Has image',S.img,()=>{S.img=!S.img;commit()}));
+  fg.append(chip('Has solution',S.sol,()=>{S.sol=!S.sol;commit()}));
+  if(!S.savedView){
+    fg.append(chip('★ Saved',S.status==='bookmarked',()=>{S.status=S.status==='bookmarked'?'all':'bookmarked';commit()}));
+  }
+
+  $('#reveal').checked=S.reveal;
+  if($('#q').value!==S.q)$('#q').value=S.q;
+}
+
+/* ====================== List Rendering ====================== */
+let items=[],rendered=0,lastGroup='';
+const groupCounts=new Map();
+const io=new IntersectionObserver(es=>{if(es[0].isIntersecting)renderMore()},{rootMargin:'600px'});
+
+function groupKeyOf(it){
+  if(it.cat==='sets'){
+    return `${it.cat}|${it.set}|${it.week}|${(S.subj==='all'||S.savedView)?it.subj:''}`;
+  }
+  return `${it.cat}|${it.subj}|${it.week}|${it.set}`;
+}
+function groupTitleOf(it){
+  const sub=SUBJ[it.subj];
+  const showSubj=S.subj==='all'||S.savedView;
+  if(it.cat==='sets'){
+    return `${it.setLabel} · Week ${it.week}`+(showSubj?` · ${sub.name}`:'');
+  }
+  return (showSubj?`${sub.name} · `:'')+`${it.examShort} · ${it.setLabel}`;
+}
+
+function renderList(){
+  items=currentItems();
+  rendered=0;lastGroup='';
+  groupCounts.clear();
+  for(const it of items){
+    const gk=groupKeyOf(it);
+    groupCounts.set(gk,(groupCounts.get(gk)||0)+1);
+  }
+  $('#list').innerHTML='';
+  renderSummary();
+  if(!items.length){
+    const msg=S.savedView
+      ?'Bookmark any question with the star button to collect it here.'
+      :'Try clearing a filter or searching something else.';
+    $('#list').append(el('div',{class:'empty'},el('b',{},S.savedView?'No saved questions in this view':'No questions match'),msg));
+    return;
+  }
+  renderMore();
+}
+
+function renderMore(){
+  if(rendered>=items.length)return;
+  const list=$('#list');
+  const end=Math.min(items.length,rendered+PAGE);
+  for(;rendered<end;rendered++){
+    const it=items[rendered];
+    const g=groupKeyOf(it);
+    if(g!==lastGroup){
+      lastGroup=g;
+      const sub=SUBJ[it.subj];
+      const cnt=groupCounts.get(g)||0;
+      list.append(el('div',{class:'divider',style:`--c:${sub.c}`},
+        el('span',{class:'dot'}),
+        groupTitleOf(it),
+        el('span',{class:'dct'},`${cnt} Q${cnt===1?'':'s'}`)
+      ));
+    }
+    list.append(card(it));
+  }
+  if(rendered<items.length)io.observe($('#sentinel'));
+  else io.unobserve($('#sentinel'));
+}
+
+function renderSummary(){
+  const box=$('#summary');box.innerHTML='';
+  box.insertAdjacentHTML('beforeend',`<span><b>${items.length}</b> question${items.length===1?'':'s'}</span>`);
+  if(S.type==='MCQ'){
+    let ok=0,bad=0;
+    items.forEach(i=>{const p=prog[i.key]?.p;if(p){p===i.en.a?ok++:bad++}});
+    if(ok+bad){
+      const n=items.length||1;
+      box.insertAdjacentHTML('beforeend',
+        `<span>Attempted <b>${ok+bad}</b></span>`+
+        `<span style="color:var(--ok)">✓ <b style="color:inherit">${ok}</b></span>`+
+        `<span style="color:var(--bad)">✗ <b style="color:inherit">${bad}</b></span>`+
+        `<span>Accuracy <b>${Math.round(ok/(ok+bad)*100)}%</b></span>`
+      );
+      box.append(el('div',{class:'bar',title:`${ok} correct, ${bad} wrong, ${items.length-ok-bad} remaining`},
+        el('i',{class:'g',style:`width:${ok/n*100}%`}),
+        el('i',{class:'r',style:`width:${bad/n*100}%`})
+      ));
+      box.append(el('button',{type:'button',class:'link',onclick:()=>{
+        if(confirm('Clear your answers for the '+items.length+' questions in this view?')){
+          items.forEach(i=>{
+            if(prog[i.key]){
+              delete prog[i.key].p;
+              shown.delete(i.key);
+              if(!prog[i.key].b)delete prog[i.key];
+            }
+          });
+          saveP();commit();
+        }
+      }},'Reset answers'));
+    }
+  }
+}
+
+/* ====================== Card ====================== */
+function card(it){
+  const q=it[S.lang]||it.en;
+  const correct=it.en.a;
+  const sub=SUBJ[it.subj];
+  const st=prog[it.key]||{};
+  const c=el('article',{class:'card'+(st.b?' bookmarked':''),style:`--c:${sub.c}`,id:'q-'+it.key});
+  const isMCQ=it.type==='MCQ';
+  const revealed=()=>S.reveal||shown.has(it.key)||!!(prog[it.key]?.p);
+
+  const sourceTags=it.cat==='sets'
+    ?[el('span',{class:'tag'},`${it.setLabel} · W-${it.week}`)]
+    :[el('span',{class:'tag'},it.examShort),el('span',{class:'tag'},it.setLabel)];
+
+  const head=el('div',{class:'chead'},
+    el('span',{class:'num'},'Q'+it.n),
+    el('span',{class:'tag s'},sub.name),
+    ...sourceTags,
+    el('span',{class:'st'}),
+    el('button',{
+      type:'button',class:'star','aria-pressed':st.b?'true':'false',
+      title:'Save for later','aria-label':`Save question ${it.n}`,html:ICON.star,
+      onclick:e=>{
+        const p=prog[it.key]||(prog[it.key]={});
+        p.b=!p.b;
+        if(!p.b&&!p.p)delete prog[it.key];
+        saveP();
+        const on=!!prog[it.key]?.b;
+        e.currentTarget.setAttribute('aria-pressed',on?'true':'false');
+        c.classList.toggle('bookmarked',on);
+        renderSide();
+        if(S.savedView||S.status==='bookmarked'){commit(true)}
+      }
+    })
+  );
+  c.append(head);
+
+  const qt=el('div',{class:'qtext',html:rich(q.q,it.set,{sub:!isMCQ})});
+  c.append(qt);
+  const extra=unlinkedImages(it.en);
+  if(extra.length&&!/\[image:/.test(it.en.q||'')){
+    extra.forEach(p=>c.append(el('img',{class:'qimg',loading:'lazy',src:`${imgBase(it.set)}${p}`,alt:'Question figure'})));
+  }
+
+  const body=el('div',{});c.append(body);
+  const paint=()=>{
+    body.innerHTML='';
+    const rev=revealed();
+    const cur=(prog[it.key]||{}).p;
+    const stEl=head.querySelector('.st');stEl.innerHTML='';
+    if(isMCQ&&cur)stEl.append(el('span',{class:'stat '+(cur===correct?'ok':'bad')},cur===correct?'Correct':'Wrong'));
+
+    if(isMCQ){
+      const og=el('div',{class:'opts'});
+      (q.o||it.en.o||[]).forEach((t,i)=>{
+        const L='ABCD'[i];
+        let cls='opt';
+        if(rev&&L===correct)cls+=' correct';
+        else if(cur===L&&cur!==correct)cls+=' wrong';
+        og.append(el('button',{
+          type:'button',class:cls,disabled:rev,
+          onclick:()=>{
+            (prog[it.key]||(prog[it.key]={})).p=L;
+            saveP();paint();renderSummary();renderSide();
+          }
+        },el('span',{class:'l'},L),el('span',{class:'t',html:rich(t,it.set)})));
+      });
+      body.append(og);
+    }
+
+    const acts=el('div',{class:'actions'});
+    const open=solOpen.has(it.key);
+    if(isMCQ){
+      if(!rev)acts.append(el('button',{type:'button',class:'btn pri',onclick:()=>{shown.add(it.key);paint()}},el('span',{html:ICON.eye}),'Show answer'));
+      else acts.append(el('span',{class:'ans'},'Answer: '+correct));
+      if(rev)acts.append(el('button',{type:'button',class:'btn',onclick:()=>{open?solOpen.delete(it.key):solOpen.add(it.key);paint()}},open?'Hide solution':'Solution'));
+      if((rev&&cur)||shown.has(it.key)){
+        acts.append(el('button',{type:'button',class:'btn',onclick:()=>{
+          shown.delete(it.key);
+          if(prog[it.key]){
+            delete prog[it.key].p;
+            if(!prog[it.key].b)delete prog[it.key];
+            saveP();
+          }
+          paint();renderSummary();renderSide();
+        }},'Retry'));
+      }
+    }else{
+      acts.append(el('button',{type:'button',class:'btn pri',onclick:()=>{open?solOpen.delete(it.key):solOpen.add(it.key);paint()}},el('span',{html:ICON.eye}),open?'Hide solution':'Show solution'));
+    }
+    body.append(acts);
+
+    const showSol=isMCQ?(rev&&open):(open||S.reveal);
+    if(showSol){
+      const raw=(q.s||it.en.s||'').trim();
+      const box=el('div',{class:'sol'},el('h4',{},'Solution'));
+      if(!raw||/^\[image:\s*#?\s*\]$/.test(raw)){
+        box.append(el('div',{class:'body none'},'No solution provided for this question.'));
+      }else{
+        const m=raw.split(/\n?\s*(?:Marks Distribution:?|নম্বর বণ্টন[:ঃ]?)/i);
+        box.append(el('div',{class:'body',html:rich(m[0],it.set)}));
+        if(m[1])box.append(el('div',{class:'marks'},el('h4',{},'Marks distribution'),el('div',{html:rich(m[1].trim(),it.set)})));
+      }
+      body.append(box);
+    }
+    math(c);
+    c.querySelectorAll('img.qimg').forEach(i=>i.onclick=()=>openLB(i.src));
+  };
+  paint();
+  c._repaint=paint;
+  return c;
+}
+
+/* ====================== Lifecycle & Events ====================== */
+function commit(keepScroll){
+  ensureValidCat();
+  const f=availableFacets();
+  S.papers=S.papers.filter(x=>f.papers.includes(x));
+  S.sets=S.sets.filter(x=>f.sets.includes(x));
+  S.weeks=S.weeks.filter(x=>f.weeks.includes(x));
+  save();renderSide();renderTop();
+  const y=scrollY;renderList();
+  if(keepScroll)scrollTo(0,y);else scrollTo({top:0});
+}
+
+const closeNav=()=>document.body.classList.remove('nav');
+$('#menuBtn').onclick=()=>document.body.classList.add('nav');
+$('#scrim').onclick=closeNav;
+
+$('#bmBtn').onclick=()=>{
+  S.savedView=!S.savedView;
+  if(S.savedView){
+    S.subj='all';S.cat='all';S.papers=[];S.sets=[];S.weeks=[];
+    if(S.status==='bookmarked')S.status='all';
+    if(countOf('all',S.type,'all',true)===0){
+      const other=S.type==='MCQ'?'Written':'MCQ';
+      if(countOf('all',other,'all',true)>0)S.type=other;
+    }
+  }else{
+    if(S.subj==='all')S.subj='physics';
+    ensureValidCat();
+  }
+  commit();
+  closeNav();
+};
+
+$('#themeBtn').onclick=()=>{S.theme=S.theme==='dark'?'light':'dark';save();renderSide();renderTop()};
+$('#reveal').onchange=e=>{S.reveal=e.target.checked;save();document.querySelectorAll('.card').forEach(c=>c._repaint&&c._repaint())};
+
+let qt;
+$('#q').oninput=e=>{clearTimeout(qt);qt=setTimeout(()=>{S.q=e.target.value;save();renderList()},180)};
+
+addEventListener('keydown',e=>{
+  if(e.key==='/'&&document.activeElement.tagName!=='INPUT'){e.preventDefault();$('#q').focus()}
+  if(e.key==='Escape'&&document.activeElement===$('#q')){$('#q').blur()}
+});
+
+const lb=$('#lb');
+function openLB(src){lb.querySelector('img').src=src;lb.showModal()}
+$('#lbClose').onclick=()=>lb.close();
+lb.querySelector('img').onclick=()=>lb.close();
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+
+ensureValidCat();
+commit();
+})();
+</script>
+</body>
+</html>

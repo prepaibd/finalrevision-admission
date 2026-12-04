@@ -1,0 +1,21 @@
+"""Tiny in-memory sliding-window limiter (per worker process; enough to blunt sign-in abuse)."""
+import time
+from collections import defaultdict, deque
+
+
+class RateLimiter:
+    def __init__(self, per_minute: int):
+        self.per_minute = per_minute
+        self._hits: dict[str, deque[float]] = defaultdict(deque)
+
+    def allow(self, key: str) -> bool:
+        now = time.monotonic()
+        q = self._hits[key]
+        while q and now - q[0] > 60:
+            q.popleft()
+        if len(q) >= self.per_minute:
+            return False
+        q.append(now)
+        if len(self._hits) > 10_000:                      # never let the table grow without bound
+            self._hits = defaultdict(deque, {key: q})
+        return True
